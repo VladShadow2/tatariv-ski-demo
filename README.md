@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# Прокат лиж у Татарові
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Інформаційний сайт прокату: прайс, точки, маршрут і телефон. Бронювання на сайті немає. Заявки й залишки ніде не зберігаються.
 
-Currently, two official plugins are available:
+Тексти, ціни й локації — у `src/config/site.ts`. Порожнє поле не показується. Ціна з’являється в прайсі лише коли `confirmed: true` і вказано `pricePerDay`. Інакше рядок каже «Уточнити ціну».
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Команди
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+На GitHub Pages збірка отримує префікс `/${назва-репозиторію}/` зі змінної `GITHUB_REPOSITORY`. Локально базовий шлях `./`. Щоб перевірити префікс сторінок:
+
+```bash
+# PowerShell
+$env:GITHUB_REPOSITORY = 'VladShadow2/tatariv-ski-demo'
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4175
+```
+
+Сайт відкриється на `http://127.0.0.1:4175/tatariv-ski-demo/`.

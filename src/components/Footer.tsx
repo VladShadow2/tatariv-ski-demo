@@ -1,33 +1,41 @@
-import { demoConfig, mapLink } from '../config/demo.ts'
+import { primaryPhone, routeHref, routeLabel, siteConfig, telHref } from '../config/site.ts'
+
+const LINKS = [
+  { href: '#price', label: 'Прайс' },
+  { href: '#locations', label: 'Точки прокату' },
+  { href: '#about', label: 'Про нас' },
+  { href: '#contacts', label: 'Контакти' },
+]
 
 export function Footer() {
-  const phone = (demoConfig.contactPhone || demoConfig.phone).trim()
-  const tel = phone.replace(/[^\d+]/g, '')
-  const instagram = demoConfig.instagramUrl.trim()
-  const hours = demoConfig.openingHours.trim()
+  const location = siteConfig.locations[0]
+  const phone = primaryPhone()
+  const callHref = telHref(phone)
+  const route = location ? routeHref(location) : ''
 
   return (
     <footer className="site-footer" id="contacts">
       <div className="wrap footer-grid">
         <div>
-          <h2>Де забрати спорядження</h2>
-          <p className="footer-address">{demoConfig.address}</p>
-          <a className="btn route" href={mapLink()} target="_blank" rel="noopener noreferrer">
-            Прокласти маршрут
-          </a>
-        </div>
-        <div className="footer-contacts">
-          <p className="footer-name">{demoConfig.rentalName}</p>
-          {phone && tel ? <a href={`tel:${tel}`}>{phone}</a> : null}
-          {instagram ? (
-            <a href={instagram} target="_blank" rel="noopener noreferrer">
-              Instagram
-            </a>
+          <h2>Контакти</h2>
+          {location?.address.trim() ? <p className="footer-address">{location.address}</p> : null}
+          {callHref ? <a href={callHref}>{phone}</a> : null}
+          {route ? (
+            <p>
+              <a href={route} {...(route.startsWith('tel:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+                {location ? routeLabel(location) : 'Маршрут'}
+              </a>
+            </p>
           ) : null}
-          {hours ? <p>{hours}</p> : null}
         </div>
+        <nav className="footer-nav" aria-label="Розділи у підвалі">
+          {LINKS.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
       </div>
-      <p className="wrap disclaimer">Ціни, комплекти та заявки наведено для демонстрації</p>
     </footer>
   )
 }
